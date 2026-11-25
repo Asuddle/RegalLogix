@@ -114,19 +114,21 @@ export default function Portfolio() {
     <PageShell>
       {/* Hero */}
       <section className="relative isolate min-h-[70vh] overflow-hidden">
-        <div className="absolute inset-0 -z-10 mask-radial opacity-50">
+        <div className="absolute inset-0 -z-10 mask-radial opacity-40">
           <AmbientScene colorA="#d4a857" colorB="#7c5db8" />
         </div>
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-30" />
+        <div className="pointer-events-none absolute inset-0 dot-matrix opacity-40" />
         <div className="container-x relative flex min-h-[70vh] flex-col justify-end pb-14 pt-32">
           <p className="eyebrow">Selected work</p>
-          <h1 className="display mt-6 text-[13vw] leading-[0.9] md:text-[9vw]">
-            Things we
-            <br />
+          <h1
+            className="display display-balance mt-6"
+            style={{ fontSize: "clamp(3rem, 10vw, 10rem)", lineHeight: 0.92, letterSpacing: "-0.04em" }}
+          >
+            Things we{" "}
             <em className="text-gradient not-italic">shipped.</em>
           </h1>
           <div className="mt-10 grid items-end gap-10 md:grid-cols-12">
-            <p className="md:col-span-6 max-w-xl text-lg text-fg/70">
+            <p className="md:col-span-6 max-w-xl text-lg text-fg/85">
               A small slice of recent work across web, AI agents, mobile, Web3
               and the DevOps holding it together. Every project linked here
               shipped to production and is in use today.
@@ -139,7 +141,7 @@ export default function Portfolio() {
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="display text-3xl text-gradient">{k}</dt>
-                  <dd className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-fg/55">
+                  <dd className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
                     {v}
                   </dd>
                 </div>
@@ -164,16 +166,19 @@ export default function Portfolio() {
           <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-fg/10 bg-canvas p-10 md:flex-row md:items-center md:p-14">
             <div>
               <p className="eyebrow">Next chapter</p>
-              <h3 className="display mt-4 max-w-2xl text-4xl md:text-5xl">
+              <h3
+                className="display display-balance mt-4 max-w-2xl"
+                style={{ fontSize: "clamp(1.75rem, 3.5vw, 3rem)", lineHeight: 1.0 }}
+              >
                 Want your project to live up here next?
               </h3>
-              <p className="mt-4 max-w-xl text-fg/65">
+              <p className="mt-4 max-w-xl text-fg/80">
                 We take on a handful of new engagements each quarter. Tell us
                 what you're building.
               </p>
             </div>
             <Link to="/contact" className="btn-primary shrink-0" data-cursor="hover">
-              Start a project <span aria-hidden>→</span>
+              Start a project <span aria-hidden className="arrow">→</span>
             </Link>
           </div>
         </div>
@@ -203,7 +208,7 @@ function ProjectCard({ project, flipped }: { project: Project; flipped: boolean 
       <div
         className={`md:col-span-5 ${flipped ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}
       >
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-fg/55">
+        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
           <span className="text-fg">/{project.id}</span>
           <span className="h-px w-6 bg-fg/40" />
           <span>{project.tag}</span>
@@ -211,18 +216,23 @@ function ProjectCard({ project, flipped }: { project: Project; flipped: boolean 
           <span>{project.year}</span>
         </div>
 
-        <h3 className="display mt-5 text-4xl md:text-5xl">{project.title}</h3>
+        <h3
+          className="display display-balance mt-5"
+          style={{ fontSize: "clamp(1.75rem, 3vw, 2.75rem)", lineHeight: 1.0 }}
+        >
+          {project.title}
+        </h3>
         <p className="mt-2 font-serif text-xl italic text-gold-500">
           {project.client}
         </p>
 
-        <p className="mt-6 text-fg/70">{project.body}</p>
+        <p className="mt-6 text-fg/85">{project.body}</p>
 
         <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-fg/10 pt-6">
           {project.metrics.map((m) => (
             <div key={m.k}>
               <dt className="display text-3xl text-gradient">{m.k}</dt>
-              <dd className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-fg/55">
+              <dd className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
                 {m.v}
               </dd>
             </div>
@@ -239,7 +249,7 @@ function ProjectCard({ project, flipped }: { project: Project; flipped: boolean 
 
         <Link
           to="/contact"
-          className="mt-10 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/75 transition-colors hover:text-fg"
+          className="mt-10 inline-flex min-h-[44px] items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/85 transition-colors hover:text-fg"
           data-cursor="hover"
         >
           <span className="h-px w-10 bg-fg/40" />
@@ -273,11 +283,11 @@ function Mock({ project }: { project: Project }) {
       </div>
 
       {/* corner meta */}
-      <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-fg/60">
+      <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/80">
         <span className="h-1.5 w-1.5 rounded-full bg-gold-500 shadow-[0_0_10px_#d4a857]" />
         Live
       </div>
-      <div className="pointer-events-none absolute right-6 top-6 font-mono text-[10px] uppercase tracking-[0.3em] text-fg/60">
+      <div className="pointer-events-none absolute right-6 top-6 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/80">
         {project.client}
       </div>
     </div>

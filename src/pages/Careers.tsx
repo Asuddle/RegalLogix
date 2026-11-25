@@ -109,18 +109,20 @@ export default function Careers() {
     <PageShell>
       {/* Hero */}
       <section className="relative isolate min-h-[80vh] overflow-hidden">
-        <div className="absolute inset-0 -z-10 mask-radial opacity-50">
+        <div className="absolute inset-0 -z-10 mask-radial opacity-40">
           <AmbientScene colorA="#22d3ee" colorB="#a78bfa" />
         </div>
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-30" />
+        <div className="pointer-events-none absolute inset-0 dot-matrix opacity-40" />
         <div className="container-x relative flex min-h-[80vh] flex-col justify-end pb-14 pt-32">
           <p className="eyebrow">Careers</p>
-          <h1 className="display mt-6 text-[14vw] leading-[0.9] md:text-[10vw]">
-            Build with people who
-            <br />
+          <h1
+            className="display display-balance mt-6"
+            style={{ fontSize: "clamp(2.75rem, 9vw, 9rem)", lineHeight: 0.92, letterSpacing: "-0.04em" }}
+          >
+            Build with people who{" "}
             <span className="text-stroke">have shipped before.</span>
           </h1>
-          <p className="mt-10 max-w-2xl text-lg text-fg/70">
+          <p className="mt-10 max-w-2xl text-lg text-fg/85">
             We hire slowly and pay attention. The result is a studio where you'll
             spend more time doing your best work and less time managing the
             organisation around it.
@@ -158,13 +160,15 @@ export default function Careers() {
           <div className="grid items-end gap-10 md:grid-cols-12">
             <div className="md:col-span-7">
               <p className="eyebrow">What you get</p>
-              <h2 className="display mt-6 text-6xl md:text-8xl">
-                Operating conditions
-                <br />
+              <h2
+                className="display display-balance mt-6"
+                style={{ fontSize: "clamp(2.5rem, 6vw, 5.5rem)", lineHeight: 0.98 }}
+              >
+                Operating conditions{" "}
                 <em className="text-gradient not-italic">that compound.</em>
               </h2>
             </div>
-            <p className="md:col-span-4 md:col-start-9 text-fg/65">
+            <p className="md:col-span-4 md:col-start-9 text-fg/85">
               These aren't perks in the SaaS-foosball-table sense. They're the
               operating conditions that make sustained craft possible.
             </p>
@@ -180,11 +184,16 @@ export default function Careers() {
                 transition={{ duration: 0.5, delay: i * 0.05 }}
                 className="bg-canvas p-10 md:p-12"
               >
-                <div className="font-mono text-xs uppercase tracking-[0.3em] text-fg/40">
+                <div className="font-mono text-xs uppercase tracking-[0.18em] text-fg/75">
                   /{p.n}
                 </div>
-                <h3 className="mt-6 font-display text-3xl">{p.t}</h3>
-                <p className="mt-4 text-fg/65">{p.b}</p>
+                <h3
+                  className="display display-balance mt-6"
+                  style={{ fontSize: "clamp(1.5rem, 2.2vw, 2rem)", lineHeight: 1.0 }}
+                >
+                  {p.t}
+                </h3>
+                <p className="mt-4 text-fg/80">{p.b}</p>
               </motion.div>
             ))}
           </div>
@@ -197,11 +206,14 @@ export default function Careers() {
           <div className="flex items-end justify-between">
             <div>
               <p className="eyebrow">Open positions</p>
-              <h2 className="display mt-6 text-6xl md:text-7xl">
+              <h2
+                className="display display-balance mt-6"
+                style={{ fontSize: "clamp(2.25rem, 5vw, 4.5rem)", lineHeight: 0.98 }}
+              >
                 {openRoles.length} roles, hiring slowly.
               </h2>
             </div>
-            <div className="hidden text-right font-mono text-xs uppercase tracking-[0.25em] text-fg/50 md:block">
+            <div className="hidden text-right font-mono text-xs uppercase tracking-[0.18em] text-fg/75 md:block">
               Last updated · 2026-05-21
               <br />
               All roles · Full equity
@@ -223,27 +235,30 @@ export default function Careers() {
                     data-cursor="hover"
                     className="grid cursor-pointer list-none grid-cols-12 items-center gap-4 py-8 transition-colors hover:bg-fg/[0.02] md:py-10"
                   >
-                    <span className="col-span-2 font-mono text-[11px] uppercase tracking-[0.3em] text-fg/40 md:col-span-1">
+                    <span className="col-span-2 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75 md:col-span-1">
                       {r.id}
                     </span>
-                    <span className="col-span-10 font-display text-2xl md:col-span-5 md:text-4xl">
+                    <span
+                      className="col-span-10 font-display md:col-span-5"
+                      style={{ fontSize: "clamp(1.25rem, 2.4vw, 2.25rem)", lineHeight: 1.1 }}
+                    >
                       {r.title}
                     </span>
-                    <span className="col-span-6 hidden md:col-span-2 md:inline font-mono text-[11px] uppercase tracking-[0.25em] text-fg/55">
+                    <span className="col-span-6 hidden md:col-span-2 md:inline font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
                       {r.team}
                     </span>
-                    <span className="col-span-6 hidden md:col-span-2 md:inline font-mono text-[11px] uppercase tracking-[0.25em] text-fg/55">
+                    <span className="col-span-6 hidden md:col-span-2 md:inline font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
                       {r.location}
                     </span>
                     <span
                       aria-hidden
-                      className="col-span-12 grid h-9 w-9 place-items-center justify-self-end rounded-full border border-fg/15 text-fg/60 transition-all duration-300 group-open/details:rotate-45 group-open/details:border-fg group-open/details:text-fg md:col-span-1"
+                      className="col-span-12 grid h-11 w-11 place-items-center justify-self-end rounded-full border border-fg/20 text-fg/80 transition-all duration-300 group-open/details:rotate-45 group-open/details:border-fg group-open/details:text-fg md:col-span-1"
                     >
                       +
                     </span>
                   </summary>
                   <div className="grid gap-8 pb-12 md:grid-cols-12 md:gap-12">
-                    <p className="md:col-span-7 md:col-start-2 max-w-2xl text-fg/70">
+                    <p className="md:col-span-7 md:col-start-2 max-w-2xl text-fg/85">
                       {r.body}
                     </p>
                     <div className="md:col-span-3 flex items-start gap-3">
@@ -252,7 +267,7 @@ export default function Careers() {
                         className="btn-primary"
                         data-cursor="hover"
                       >
-                        Apply <span aria-hidden>→</span>
+                        Apply <span aria-hidden className="arrow">→</span>
                       </Link>
                     </div>
                   </div>
@@ -267,9 +282,11 @@ export default function Careers() {
       <section className="section bg-surface accent-band">
         <div className="container-x">
           <p className="eyebrow">Hiring process</p>
-          <h2 className="display mt-6 text-5xl md:text-7xl">
-            Four conversations.
-            <br />
+          <h2
+            className="display display-balance mt-6"
+            style={{ fontSize: "clamp(2.25rem, 5vw, 4.5rem)", lineHeight: 0.98 }}
+          >
+            Four conversations.{" "}
             <em className="text-gradient not-italic">No take-homes.</em>
           </h2>
 
@@ -288,11 +305,16 @@ export default function Careers() {
                 transition={{ duration: 0.5, delay: i * 0.06 }}
                 className="bg-canvas p-10"
               >
-                <div className="font-display text-3xl text-gold-500/80">
+                <div className="font-display text-3xl text-gold-500">
                   {s.s}
                 </div>
-                <h3 className="mt-6 font-display text-2xl">{s.t}</h3>
-                <p className="mt-3 text-sm text-fg/60">{s.b}</p>
+                <h3
+                  className="display display-balance mt-6"
+                  style={{ fontSize: "clamp(1.25rem, 1.8vw, 1.75rem)", lineHeight: 1.0 }}
+                >
+                  {s.t}
+                </h3>
+                <p className="mt-3 text-sm text-fg/80">{s.b}</p>
               </motion.li>
             ))}
           </ol>
@@ -305,16 +327,19 @@ export default function Careers() {
           <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-fg/10 bg-canvas p-10 md:flex-row md:items-center md:p-14">
             <div>
               <p className="eyebrow">Speculative</p>
-              <h3 className="display mt-4 max-w-2xl text-4xl md:text-5xl">
+              <h3
+                className="display display-balance mt-4 max-w-2xl"
+                style={{ fontSize: "clamp(1.75rem, 3.5vw, 3rem)", lineHeight: 1.0 }}
+              >
                 Don't see your role? <em className="text-gradient not-italic">Tell us anyway.</em>
               </h3>
-              <p className="mt-4 max-w-xl text-fg/60">
+              <p className="mt-4 max-w-xl text-fg/80">
                 If you're the kind of engineer or designer we'd want in the
                 room, we'll figure out the role. Send your work.
               </p>
             </div>
             <Link to="/contact" className="btn-primary shrink-0" data-cursor="hover">
-              Send a note <span aria-hidden>→</span>
+              Send a note <span aria-hidden className="arrow">→</span>
             </Link>
           </div>
         </div>

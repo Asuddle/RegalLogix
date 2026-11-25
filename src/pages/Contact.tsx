@@ -41,17 +41,20 @@ export default function Contact() {
   return (
     <PageShell>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10 mask-radial opacity-50">
+      <section className="relative isolate overflow-hidden pb-16">
+        <div className="absolute inset-0 -z-10 mask-radial opacity-40">
           <AmbientScene colorA="#d4a857" colorB="#22d3ee" />
         </div>
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-30" />
+        <div className="pointer-events-none absolute inset-0 dot-matrix opacity-40" />
         <div className="container-x relative pt-32">
           <p className="eyebrow">Contact</p>
-          <h1 className="display mt-6 text-[12vw] leading-[0.9] md:text-[8vw]">
+          <h1
+            className="display display-balance mt-6"
+            style={{ fontSize: "clamp(2.75rem, 8vw, 8rem)", lineHeight: 0.92, letterSpacing: "-0.04em" }}
+          >
             <em className="text-gradient not-italic">Start</em> the conversation.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg text-fg/70">
+          <p className="mt-8 max-w-2xl text-lg text-fg/85">
             Tell us what you're building. The form below routes to a practice
             lead. You'll get a written response (not a calendar wall) within
             one business day.
@@ -70,17 +73,20 @@ export default function Contact() {
                 animate={{ opacity: 1, y: 0 }}
                 className="rounded-3xl border border-fg/10 bg-fg/[0.03] p-10 md:p-12"
               >
-                <div className="font-mono text-xs uppercase tracking-[0.3em] text-gold-500">
+                <div className="font-mono text-xs uppercase tracking-[0.18em] text-gold-500">
                   Received
                 </div>
-                <h2 className="display mt-6 text-5xl md:text-6xl">
+                <h2
+                  className="display display-balance mt-6"
+                  style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)", lineHeight: 0.98 }}
+                >
                   Thank you,{" "}
                   <em className="text-gradient not-italic">
                     {form.name || "friend"}
                   </em>
                   .
                 </h2>
-                <p className="mt-6 max-w-xl text-fg/65">
+                <p className="mt-6 max-w-xl text-fg/85">
                   We've logged your brief and routed it to the {form.service}{" "}
                   practice lead. You'll hear back within one business day —
                   often the same day if you wrote in the morning.
@@ -180,7 +186,7 @@ export default function Contact() {
                 </div>
 
                 <div className="mt-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-                  <p className="max-w-md font-mono text-[11px] uppercase tracking-[0.25em] text-fg/40">
+                  <p className="max-w-md font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
                     We read every brief personally · response within 1 business day
                   </p>
                   <button
@@ -188,7 +194,7 @@ export default function Contact() {
                     className="btn-primary"
                     data-cursor="hover"
                   >
-                    Send brief <span aria-hidden>→</span>
+                    Send brief <span aria-hidden className="arrow">→</span>
                   </button>
                 </div>
               </form>
@@ -225,14 +231,14 @@ export default function Contact() {
               </a>
             </InfoBlock>
             <InfoBlock label="Locations">
-              <div className="space-y-2 text-fg/70">
-                <p>San Francisco · CA</p>
+              <div className="space-y-2 text-fg/85">
                 <p>Lahore · PK</p>
+                <p>San Francisco · CA</p>
                 <p>Remote · Global</p>
               </div>
             </InfoBlock>
             <InfoBlock label="Office hours">
-              <p className="text-fg/70">
+              <p className="text-fg/85">
                 Mon – Thu, 09:00 – 18:00 (PT)
                 <br />
                 Fridays · maker time
@@ -247,7 +253,7 @@ export default function Contact() {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-fg/50">
+    <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
       {children}
     </div>
   );
@@ -289,10 +295,10 @@ function ChipGroup({
             type="button"
             onClick={() => onChange(opt)}
             data-cursor="hover"
-            className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-all ${
+            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-all ${
               active
                 ? "border-fg bg-fg text-canvas"
-                : "border-fg/15 bg-transparent text-fg/70 hover:border-fg/40 hover:text-fg"
+                : "border-fg/20 bg-transparent text-fg/85 hover:border-fg/50 hover:text-fg"
             }`}
           >
             {opt}
@@ -312,7 +318,7 @@ function InfoBlock({
 }) {
   return (
     <div className="border-t border-fg/10 pt-6">
-      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-fg/40">
+      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
         {label}
       </p>
       <div className="mt-4">{children}</div>

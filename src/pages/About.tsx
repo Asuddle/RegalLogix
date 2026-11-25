@@ -48,19 +48,21 @@ export default function About() {
     <PageShell>
       {/* Hero */}
       <section className="relative isolate min-h-[80vh] overflow-hidden">
-        <div className="absolute inset-0 -z-10 mask-radial opacity-60">
+        <div className="absolute inset-0 -z-10 mask-radial opacity-40">
           <AmbientScene colorA="#a78bfa" colorB="#d4a857" />
         </div>
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-30" />
+        <div className="pointer-events-none absolute inset-0 dot-matrix opacity-40" />
         <div className="container-x relative flex min-h-[80vh] flex-col justify-end pb-14 pt-32">
           <p className="eyebrow">About</p>
-          <h1 className="display mt-6 text-[14vw] leading-[0.9] md:text-[10vw]">
-            A studio built like <em className="text-gradient not-italic">a small</em>
-            <br />
+          <h1
+            className="display display-balance mt-6"
+            style={{ fontSize: "clamp(2.75rem, 9vw, 9rem)", lineHeight: 0.92, letterSpacing: "-0.04em" }}
+          >
+            A studio built like <em className="text-gradient not-italic">a small</em>{" "}
             <span className="text-stroke">engineering team.</span>
           </h1>
           <div className="mt-12 grid gap-10 md:grid-cols-12">
-            <p className="md:col-span-6 max-w-xl text-lg text-fg/70">
+            <p className="md:col-span-6 max-w-xl text-lg text-fg/85">
               RegalLogix is a senior engineering studio. We design, build and
               operate web, mobile and AI products end-to-end — and we keep the
               team small enough to fit in a single room.
@@ -73,7 +75,7 @@ export default function About() {
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="display text-4xl text-gradient">{k}</dt>
-                  <dd className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-fg/50">
+                  <dd className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/70">
                     {v}
                   </dd>
                 </div>
@@ -88,11 +90,14 @@ export default function About() {
         <div className="container-x grid items-start gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="eyebrow">Manifesto</p>
-            <h2 className="display mt-6 text-5xl md:text-6xl">
+            <h2
+              className="display display-balance mt-6"
+              style={{ fontSize: "clamp(2rem, 4vw, 3.75rem)", lineHeight: 1.0 }}
+            >
               We don't ship demos.
             </h2>
           </div>
-          <div className="md:col-span-7 space-y-6 text-fg/75 text-lg leading-relaxed">
+          <div className="md:col-span-7 space-y-6 text-fg/85 text-lg leading-relaxed">
             <p>
               Most engineering shops sell either velocity or polish; very few
               sell both. We don't believe the trade-off is real at the team
@@ -120,9 +125,11 @@ export default function About() {
           <div className="grid items-end gap-10 md:grid-cols-12">
             <div className="md:col-span-7">
               <p className="eyebrow">Operating principles</p>
-              <h2 className="display mt-6 text-6xl md:text-8xl">
-                How the studio
-                <br />
+              <h2
+                className="display display-balance mt-6"
+                style={{ fontSize: "clamp(2.5rem, 6vw, 5.5rem)", lineHeight: 0.98 }}
+              >
+                How the studio{" "}
                 <em className="text-gradient not-italic">actually behaves.</em>
               </h2>
             </div>
@@ -138,11 +145,16 @@ export default function About() {
                 transition={{ duration: 0.5, delay: i * 0.06 }}
                 className="bg-canvas p-8 md:p-10"
               >
-                <div className="font-display text-3xl text-gold-500/80">
+                <div className="font-display text-3xl text-gold-500">
                   {v.n}
                 </div>
-                <h3 className="mt-6 font-display text-4xl">{v.t}</h3>
-                <p className="mt-4 text-fg/65">{v.b}</p>
+                <h3
+                  className="display display-balance mt-6"
+                  style={{ fontSize: "clamp(1.5rem, 2.4vw, 2.25rem)", lineHeight: 1.0 }}
+                >
+                  {v.t}
+                </h3>
+                <p className="mt-4 text-fg/80">{v.b}</p>
               </motion.div>
             ))}
           </div>
@@ -153,10 +165,12 @@ export default function About() {
       <section className="section bg-surface accent-band">
         <div className="container-x">
           <p className="eyebrow">Trajectory</p>
-          <h2 className="display mt-6 text-5xl md:text-7xl">
-            From two people in a room
-            <br />
-            <span className="text-stroke">to eighteen across three timezones.</span>
+          <h2
+            className="display display-balance mt-6"
+            style={{ fontSize: "clamp(2.25rem, 5vw, 4.5rem)", lineHeight: 0.98 }}
+          >
+            From two people in a room to{" "}
+            <span className="text-stroke">eighteen across three timezones.</span>
           </h2>
 
           <ol className="mt-14 relative border-l border-fg/10 pl-8">
@@ -172,7 +186,7 @@ export default function About() {
                 <span className="absolute -left-[37px] top-2 grid h-4 w-4 place-items-center rounded-full border border-fg/30 bg-canvas">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
                 </span>
-                <div className="font-mono text-xs uppercase tracking-[0.3em] text-fg/40">
+                <div className="font-mono text-xs uppercase tracking-[0.18em] text-fg/70">
                   {t.y}
                 </div>
                 <p className="mt-2 max-w-2xl font-display text-2xl text-fg">
@@ -190,13 +204,15 @@ export default function About() {
           <div className="grid items-end gap-10 md:grid-cols-12">
             <div className="md:col-span-7">
               <p className="eyebrow">Practice leads</p>
-              <h2 className="display mt-6 text-6xl md:text-7xl">
-                Small team.
-                <br />
+              <h2
+                className="display display-balance mt-6"
+                style={{ fontSize: "clamp(2.5rem, 5.5vw, 5rem)", lineHeight: 0.98 }}
+              >
+                Small team.{" "}
                 <em className="text-gradient not-italic">Calm room.</em>
               </h2>
             </div>
-            <p className="md:col-span-4 md:col-start-9 text-fg/65">
+            <p className="md:col-span-4 md:col-start-9 text-fg/85">
               The people listed below are the people you'll talk to. The studio
               is intentionally flat — there is no account manager layer between
               you and engineering.
@@ -226,7 +242,7 @@ export default function About() {
                 </div>
                 <div className="mt-6">
                   <div className="font-display text-2xl">{p.n}</div>
-                  <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-fg/50">
+                  <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">
                     {p.r}
                   </div>
                 </div>
@@ -240,7 +256,10 @@ export default function About() {
       <section className="section bg-surface-2">
         <div className="container-x">
           <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-fg/10 bg-canvas p-10 md:flex-row md:items-center md:p-14">
-            <h3 className="display max-w-2xl text-4xl md:text-6xl">
+            <h3
+              className="display display-balance max-w-2xl"
+              style={{ fontSize: "clamp(1.75rem, 4vw, 3.5rem)", lineHeight: 1.0 }}
+            >
               Curious about how the studio could fit your next product?
             </h3>
             <Link
@@ -248,7 +267,7 @@ export default function About() {
               className="btn-primary shrink-0"
               data-cursor="hover"
             >
-              Talk to the studio <span aria-hidden>→</span>
+              Talk to the studio <span aria-hidden className="arrow">→</span>
             </Link>
           </div>
         </div>
