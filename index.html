@@ -1,63 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="RegalLogix — Engineering studio building web, mobile, AI agent, Web3 and DevOps products for category-defining teams." />
-    <meta name="theme-color" content="#0e0c0a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f0e3" media="(prefers-color-scheme: light)" />
+    <title>3D product builders and sales sites | RegalLogix</title>
+    <meta name="description" content="We build 3D product builders and interactive sales sites for manufacturers and property developers. Let buyers design it, see it and order it online." />
+    <link rel="canonical" href="https://regallogix.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0e0c0a" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RegalLogix" />
-    <meta property="og:title" content="RegalLogix — Engineering studio" />
-    <meta property="og:description" content="A senior engineering studio shipping web, mobile, AI agents, Web3 and the DevOps under it — for category-defining teams." />
-    <meta property="og:image" content="/og.svg" />
+    <meta property="og:title" content="3D product builders and sales sites | RegalLogix" />
+    <meta property="og:description" content="We build 3D product builders and interactive sales sites for manufacturers and property developers. Let buyers design it, see it and order it online." />
+    <meta property="og:url" content="https://regallogix.com/" />
+    <meta property="og:image" content="https://regallogix.com/og.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://regallogix.studio" />
-
-    <!-- Twitter -->
+    <meta property="og:image:alt" content="RegalLogix: Let buyers design it, see it and order it online." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RegalLogix — Engineering studio" />
-    <meta name="twitter:description" content="A senior engineering studio shipping web, mobile, AI agents, Web3 and the DevOps under it." />
-    <meta name="twitter:image" content="/og.svg" />
+    <meta name="twitter:title" content="3D product builders and sales sites | RegalLogix" />
+    <meta name="twitter:description" content="We build 3D product builders and interactive sales sites for manufacturers and property developers. Let buyers design it, see it and order it online." />
+    <meta name="twitter:image" content="https://regallogix.com/og.png" />
 
     <script>
-      // Set initial theme before paint to avoid flash
-      (function() {
-        try {
-          var saved = localStorage.getItem('rl-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = saved || (prefersDark ? 'dark' : 'dark'); // default dark
-          if (theme === 'dark') document.documentElement.classList.add('dark');
-          else document.documentElement.classList.remove('dark');
-        } catch (e) {}
-      })();
+      // Dark is the default. Switch before first paint if the visitor chose light.
+      try {
+        if (localStorage.getItem('rl-theme') === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
     </script>
 
+    <!-- Fonts load without blocking: text shows in a system font first, then swaps. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Preload the display face (Bricolage Grotesque — the hero wordmark) -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap"
-    />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
-
-    <!-- Secondary families loaded with swap, no render-blocking -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap"
-      rel="stylesheet"
-    />
-
-    <title>RegalLogix — Engineering studio for web, mobile & AI</title>
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

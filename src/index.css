@@ -39,13 +39,16 @@ body,
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+section[id] {
+  scroll-margin-top: 64px;
+}
+
 body {
   margin: 0;
   font-family: "Geist", "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  cursor: none;
 }
 
 /* Typography defaults — avoid clipped headings, improve readability */
@@ -80,9 +83,7 @@ i.not-italic {
   font-family: inherit;
 }
 
-@media (pointer: coarse) {
-  body { cursor: auto; }
-}
+html.custom-cursor body { cursor: none; }
 
 ::selection {
   background: rgba(212, 168, 87, 0.35);
@@ -218,16 +219,5 @@ i.not-italic {
   .mask-radial {
     -webkit-mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
     mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
-  }
-  /* Gentle reveal — starts at 0.4 opacity (not near-invisible) */
-  .reveal-up {
-    opacity: 0.4;
-    transform: translateY(16px);
-    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-                transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reveal-up.in {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

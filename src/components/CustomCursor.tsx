@@ -7,11 +7,9 @@ export default function CustomCursor() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(pointer: coarse)").matches) {
-      setHidden(true);
-      return;
-    }
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    // Hide the system cursor only once this one is running.
+    document.documentElement.classList.add("custom-cursor");
     const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const ring = { x: target.x, y: target.y };
 
@@ -50,6 +48,7 @@ export default function CustomCursor() {
     window.addEventListener("mouseenter", onEnter);
     return () => {
       cancelAnimationFrame(raf);
+      document.documentElement.classList.remove("custom-cursor");
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseover", onOver);
       window.removeEventListener("mouseleave", onLeave);
@@ -63,15 +62,15 @@ export default function CustomCursor() {
     <>
       <div
         ref={ringRef}
-        className={`pointer-events-none fixed left-0 top-0 z-[100] rounded-full border border-fg/60 mix-blend-difference transition-[width,height,opacity] duration-200 ${
+        className={`pointer-events-none fixed [@media(pointer:coarse)]:hidden left-0 top-0 z-[100] rounded-full border border-fg/60 mix-blend-difference transition-[width,height,opacity] duration-200 ${
           hovering ? "h-12 w-12 opacity-100" : "h-8 w-8 opacity-80"
         }`}
-        style={{ willChange: "transform" }}
+        style={{ willChange: "transform", transform: "translate(-100px, -100px)" }}
       />
       <div
         ref={dotRef}
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-fg mix-blend-difference"
-        style={{ willChange: "transform" }}
+        className="pointer-events-none fixed [@media(pointer:coarse)]:hidden left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-fg mix-blend-difference"
+        style={{ willChange: "transform", transform: "translate(-100px, -100px)" }}
       />
     </>
   );
