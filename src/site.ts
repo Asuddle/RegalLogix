@@ -9,7 +9,7 @@ export const site = {
   whatsapp: "https://wa.me/923041614158",
   kitBuilder: "https://kits.regallogix.com",
   layali: "https://layali.regallogix.com",
-  owner: "Ahmad Taimoor Suddle",
+  owner: "Ahmad Taimoor",
   location: "Lahore, Pakistan",
   // TODO: replace [PRICE] with the real price, e.g. "From $X,XXX".
   price: "[PRICE]",
