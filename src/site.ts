@@ -10,8 +10,7 @@ export const site = {
   kitBuilder: "https://kits.regallogix.com",
   layali: "https://layali.regallogix.com",
   owner: "Ahmad Taimoor Suddle",
-  // TODO: confirm the city, then delete " [CONFIRM CITY]".
-  location: "Lahore, Pakistan [CONFIRM CITY]",
+  location: "Lahore, Pakistan",
   // TODO: replace [PRICE] with the real price, e.g. "From $X,XXX".
   price: "[PRICE]",
   // TODO: put your photo in /public (e.g. public/ahmad.jpg, 4:5 portrait) and set "/ahmad.jpg".
