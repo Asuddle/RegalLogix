@@ -166,23 +166,17 @@ export default function Landing() {
 
       <section id="about" className="section">
         <div className="container-x grid items-center gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            {site.photo ? (
-              <img
-                src={site.photo}
-                alt={site.owner}
-                width={800}
-                height={1000}
-                loading="lazy"
-                className="aspect-[4/5] w-full rounded-3xl object-cover"
-              />
-            ) : (
-              <div className="grid aspect-[4/5] w-full place-items-center rounded-3xl border border-dashed border-fg/40 p-8 text-center font-mono text-sm text-fg/80">
-                TODO: add a photo of {site.owner}
-              </div>
-            )}
-          </div>
-          <div className="md:col-span-7 md:col-start-6">
+          {site.photo && (
+            <img
+              src={site.photo}
+              alt={site.owner}
+              width={800}
+              height={1000}
+              loading="lazy"
+              className="aspect-[4/5] w-full rounded-3xl object-cover md:col-span-4"
+            />
+          )}
+          <div className={site.photo ? "md:col-span-7 md:col-start-6" : "md:col-span-8"}>
             <Heading>{site.owner}</Heading>
             <p className="mt-5 text-fg/80">{site.location}</p>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-fg/90">

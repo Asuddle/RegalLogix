@@ -13,7 +13,7 @@ export const site = {
   location: "Lahore, Pakistan",
   price: "$1,500 to $3,000",
   priceNote: "Need something bigger? You get a custom price based on what you need.",
-  // TODO: put your photo in /public (e.g. public/ahmad.jpg, 4:5 portrait) and set "/ahmad.jpg".
+  // Optional. Put a 4:5 portrait in /public and set e.g. "/ahmad.jpg" to show it in the About section.
   photo: null as string | null,
 };
 
