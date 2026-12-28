@@ -10,7 +10,7 @@ npm run build    # writes dist/, with the home page pre-rendered into index.html
 
 ## Before launch
 
-Facts and links are in `src/site.ts`. Search for `TODO` to find what needs a real value: price, photo and the
+Facts and links are in `src/site.ts`. Search for `TODO` to find what needs a real value: photo and the
 "What is included" list in `src/pages/Landing.tsx`.
 
 ## Contact form

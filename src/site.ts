@@ -11,8 +11,8 @@ export const site = {
   layali: "https://layali.regallogix.com",
   owner: "Ahmad Taimoor",
   location: "Lahore, Pakistan",
-  // TODO: replace [PRICE] with the real price, e.g. "From $X,XXX".
-  price: "[PRICE]",
+  price: "$1,500 to $3,000",
+  priceNote: "Need something bigger? You get a custom price based on what you need.",
   // TODO: put your photo in /public (e.g. public/ahmad.jpg, 4:5 portrait) and set "/ahmad.jpg".
   photo: null as string | null,
 };

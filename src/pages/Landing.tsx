@@ -154,6 +154,7 @@ export default function Landing() {
           <div className="lg:col-span-5">
             <Heading>What is included.</Heading>
             <p className="display mt-10 text-5xl text-gold-600 dark:text-gold-500 md:text-6xl">{site.price}</p>
+            <p className="mt-5 max-w-sm text-lg text-fg/85">{site.priceNote}</p>
           </div>
           <ul className="lg:col-span-7">
             {included.map((item) => (
